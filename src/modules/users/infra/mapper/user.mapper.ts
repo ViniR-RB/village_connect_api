@@ -19,13 +19,7 @@ export default abstract class UserMapper extends BaseMapper<
   }
   static toModel(entity: UserEntity): Partial<UserModel> {
     return {
-      id: entity.id,
-      name: entity.name,
-      password: entity.password,
-      role: entity.role,
-      email: entity.email,
-      createdAt: entity.createdAt,
-      updatedAt: entity.updatedAt,
+      ...entity.toObject(),
     };
   }
 }

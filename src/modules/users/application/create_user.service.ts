@@ -38,7 +38,12 @@ export default class CreateUserService implements ICreateUserUseCase {
         return left(userExists.value);
       }
 
-      const userEntity = UserEntity.create({ ...param });
+      const userEntity = UserEntity.create({
+        email: param.email,
+        name: param.name,
+        password: param.password,
+        role: param.role,
+      });
 
       const encryptionPassword = await this.encryptionService.hashString(
         userEntity.password,

@@ -9,6 +9,7 @@ import {
   UserRepositoryNotFoundException,
 } from '@/modules/users/exceptions/user_repository.exception';
 import UserMapper from '@/modules/users/infra/mapper/user.mapper';
+import userModel from '@/modules/users/infra/models/user.model';
 import UserModel from '@/modules/users/infra/models/user.model';
 import { UserQueryOptions } from '@/modules/users/infra/query/query_objects';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -55,7 +56,6 @@ export default class UserRepository implements IUserRepository {
   async save(user: UserEntity): AsyncResult<AppException, UserEntity> {
     try {
       const userModel = this.userRepository.create(UserMapper.toModel(user));
-
       await this.userRepository.save(userModel);
 
       return right(UserMapper.toEntity(userModel));

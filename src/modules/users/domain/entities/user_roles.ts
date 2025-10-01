@@ -1,9 +1,7 @@
 enum UserRoles {
   ADMIN = 'ADMIN',
-  MANAGER = "MANAGER",
-  NORMAL = "NORMAL"
+  MANAGER = 'MANAGER',
+  NORMAL = 'NORMAL',
 }
 
-
-
-export default UserRoles
+export default UserRoles;

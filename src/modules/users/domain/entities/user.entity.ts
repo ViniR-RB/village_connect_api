@@ -103,6 +103,7 @@ export default class UserEntity {
       id: this.props.id,
       name: this.props.name,
       email: this.props.email,
+      role: this.props.role,
       password: this.props.password,
       createdAt: this.props.createdAt,
       updatedAt: this.props.updatedAt,

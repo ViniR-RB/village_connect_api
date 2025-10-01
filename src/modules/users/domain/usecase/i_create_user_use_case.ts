@@ -1,15 +1,15 @@
 import UseCase from '@/core/interface/use_case';
 import UserEntity from '@/modules/users/domain/entities/user.entity';
+import UserRoles from '@/modules/users/domain/entities/user_roles';
 
 export default interface ICreateUserUseCase
   extends UseCase<CreateUserParam, CreateUserResponse> {}
 
-export class CreateUserParam {
-  constructor(
-    public readonly name: string,
-    public readonly email: string,
-    public readonly password: string,
-  ) {}
+export interface CreateUserParam {
+  name: string;
+  role: UserRoles;
+  email: string;
+  password: string;
 }
 
 export class CreateUserResponse {
