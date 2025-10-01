@@ -1,6 +1,8 @@
+import UserRoles from '@/modules/users/domain/entities/user_roles';
 import {
   IsDate,
   IsEmail,
+  IsEnum,
   IsNumber,
   IsString,
   Length,
@@ -18,6 +20,9 @@ export default class UserDto {
   @IsEmail()
   @IsString()
   email: string;
+
+  @IsEnum(UserRoles)
+  role: UserRoles;
 
   @IsString()
   @Length(6)
