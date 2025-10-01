@@ -1,3 +1,4 @@
+import UserRoles from '@/modules/users/domain/entities/user_roles';
 import {
   Column,
   CreateDateColumn,
@@ -12,13 +13,16 @@ export default class UserModel {
   id: number;
 
   @Column({ name: 'password', select: false })
-  password: string;
+  password?: string;
 
   @Column({ unique: true })
   email: string;
 
   @Column({ name: 'name' })
   name: string;
+
+  @Column({ name: 'role', type: 'enum', enum: UserRoles })
+  role: UserRoles;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
