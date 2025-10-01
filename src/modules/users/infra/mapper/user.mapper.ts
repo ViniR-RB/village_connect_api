@@ -1,19 +1,31 @@
+import { BaseMapper } from '@/core/models/base_mapper';
 import UserEntity from '@/modules/users/domain/entities/user.entity';
 import UserModel from '@/modules/users/infra/models/user.model';
 
-export default abstract class UserMapper {
-  static toEntity(userModel: UserModel): UserEntity {
+export default abstract class UserMapper extends BaseMapper<
+  UserEntity,
+  UserModel
+> {
+  static toEntity(model: UserModel): UserEntity {
     return UserEntity.fromData({
-      id: userModel.id,
-      password: userModel.password,
-      email: userModel.email,
-      name: userModel.name,
+      id: model.id,
+      name: model.name,
+      email: model.email,
+      role: model.role,
+      password: model.password || '',
+      createdAt: model.createdAt,
+      updatedAt: model.updatedAt,
     });
   }
-
-  static toModel(userEntity: UserEntity) {
+  static toModel(entity: UserEntity): Partial<UserModel> {
     return {
-      ...userEntity.toObject(),
+      id: entity.id,
+      name: entity.name,
+      password: entity.password,
+      role: entity.role,
+      email: entity.email,
+      createdAt: entity.createdAt,
+      updatedAt: entity.updatedAt,
     };
   }
 }
