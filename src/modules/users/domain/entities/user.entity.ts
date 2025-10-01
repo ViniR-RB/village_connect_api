@@ -1,15 +1,17 @@
 import EmailValidator from '@/core/validators/email.validator';
 import NameValidator from '@/core/validators/name.validator';
 import PasswordValidator from '@/core/validators/password.validator';
+import UserRoles from '@/modules/users/domain/entities/user_roles';
 import UserDomainException from '@/modules/users/exceptions/user_domain_exception';
 
 interface UserEntityProps {
   id?: number;
   email: string;
   name: string;
+  role: UserRoles;
   password: string;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export default class UserEntity {
@@ -18,13 +20,20 @@ export default class UserEntity {
       id: props.id,
       email: props.email,
       name: props.name,
+      role: props.role,
       password: props.password,
-      createdAt: props.createdAt ?? new Date(),
-      updatedAt: props.updatedAt ?? new Date(),
+      createdAt: props.createdAt,
+      updatedAt: props.updatedAt,
     };
   }
 
   private static validade(props: Partial<UserEntityProps>) {
+    if (
+      props.role !== undefined &&
+      !Object.values(UserRoles).includes(props.role)
+    ) {
+      throw new UserDomainException('Invalid user role');
+    }
     if (props.email !== undefined && !EmailValidator.validate(props.email)) {
       throw new UserDomainException('Invalid email');
     }
@@ -39,9 +48,19 @@ export default class UserEntity {
     }
   }
 
-  static create(props: UserEntityProps) {
+  static create(
+    props: Omit<UserEntityProps, 'id' | 'createdAt' | 'updatedAt'>,
+  ) {
     this.validade(props);
-    return new UserEntity(props);
+    return new UserEntity({
+      id: undefined,
+      email: props.email,
+      name: props.name,
+      role: props.role,
+      password: props.password,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
   }
 
   static fromData(props: UserEntityProps) {
@@ -57,6 +76,13 @@ export default class UserEntity {
       throw new UserDomainException('User Id has no generated');
     }
     return this.props.id!;
+  }
+
+  get name() {
+    return this.props.name;
+  }
+  get role() {
+    return this.props.role;
   }
   get email() {
     return this.props.email!;
@@ -74,12 +100,12 @@ export default class UserEntity {
 
   toObject() {
     return {
-      id: this.props.id,
-      email: this.props.email,
-      name: this.props.name,
-      password: this.props.password,
-      createdAt: this.props.createdAt,
-      updatedAt: this.props.updatedAt,
+      id: this.id,
+      name: this.name,
+      email: this.email,
+      password: this.password,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
     };
   }
 }
