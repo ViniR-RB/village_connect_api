@@ -100,12 +100,12 @@ export default class UserEntity {
 
   toObject() {
     return {
-      id: this.id,
-      name: this.name,
-      email: this.email,
-      password: this.password,
-      createdAt: this.createdAt,
-      updatedAt: this.updatedAt,
+      id: this.props.id,
+      name: this.props.name,
+      email: this.props.email,
+      password: this.props.password,
+      createdAt: this.props.createdAt,
+      updatedAt: this.props.updatedAt,
     };
   }
 }
