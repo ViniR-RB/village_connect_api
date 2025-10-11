@@ -1,7 +1,6 @@
 enum AnnouncementStatus {
-  DRAFT = 'draft',
-  PUBLISHED = 'published',
+  DRAFT = 'DRAFT',
+  PUBLISHED = 'PUBLISHED',
 }
 
-
-export default AnnouncementStatus 
+export default AnnouncementStatus;

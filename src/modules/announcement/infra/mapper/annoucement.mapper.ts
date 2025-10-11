@@ -1,6 +1,6 @@
 import { BaseMapper } from '@/core/models/base_mapper';
 import AnnouncementEntity from '@/modules/announcement/domain/entities/announcement.entity';
-import AnnoucementModel from '@/modules/announcement/infra/annoucement.model';
+import AnnoucementModel from '@/modules/announcement/infra/models/annoucement.model';
 
 export default abstract class AnnoucementMapper extends BaseMapper<
   AnnouncementEntity,

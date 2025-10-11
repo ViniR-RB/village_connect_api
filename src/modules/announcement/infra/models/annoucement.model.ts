@@ -2,8 +2,9 @@ import { BaseModelIdUuidCreated } from '@/core/models/base_models';
 import { Attachment } from '@/core/value_objects/attachments';
 import AnnouncementStatus from '@/modules/announcement/domain/entities/announcement_status';
 import UserModel from '@/modules/users/infra/models/user.model';
-import { Column, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 
+@Entity('announcements')
 export default class AnnoucementModel extends BaseModelIdUuidCreated {
   @Column({
     type: 'varchar',

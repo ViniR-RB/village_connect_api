@@ -1,5 +1,6 @@
 import CoreModule from '@/core/core_module';
 import ConfigurationService from '@/core/services/configuration.service';
+import AnnouncementModule from '@/modules/announcement/announcement.module';
 import AuthModule from '@/modules/auth/auth.module';
 import FileModule from '@/modules/file/file.module';
 import UsersModule from '@/modules/users/users.module';
@@ -29,6 +30,7 @@ import { AppService } from './app.service';
     UsersModule,
     AuthModule,
     FileModule,
+    AnnouncementModule,
   ],
   controllers: [AppController],
   providers: [AppService],
