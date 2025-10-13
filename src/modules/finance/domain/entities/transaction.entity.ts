@@ -1,12 +1,14 @@
 import { Attachment } from '@/core/value_objects/attachments';
 import CategoryEntity from '@/modules/finance/domain/entities/category.entity';
 import TransactionType from '@/modules/finance/domain/entities/transaction_type';
+import TransactionDomainException from '@/modules/finance/exceptions/transaction_domain.exception';
 
 interface TransactionEntityProps {
   id: string;
   description: string;
   type: TransactionType;
   categoryId: string;
+  payerId: number | null;
   attachments: Attachment[];
   createdAt: Date;
   updatedAt: Date;
@@ -18,6 +20,7 @@ export default class TransactionEntity {
       description: props.description,
       type: props.type,
       categoryId: props.categoryId,
+      payerId: props.payerId,
       attachments: props.attachments,
       createdAt: props.createdAt,
       updatedAt: props.updatedAt,
@@ -33,12 +36,22 @@ export default class TransactionEntity {
     categoryTransactionType: CategoryEntity['transactionType'],
     id?: string,
   ) {
+    if (categoryTransactionType === TransactionType.INCOME && !props.payerId) {
+      throw new TransactionDomainException(
+        'PayerId is required for INCOME transactions',
+      );
+    }
+
+    const payerId =
+      categoryTransactionType === TransactionType.INCOME ? props.payerId : null;
+
     return new TransactionEntity({
       id: id ?? crypto.randomUUID().toString(),
       description: props.description,
       attachments: props.attachments,
       type: categoryTransactionType,
       categoryId: categoryId,
+      payerId: payerId,
       createdAt: new Date(),
       updatedAt: new Date(),
     });
@@ -49,6 +62,7 @@ export default class TransactionEntity {
       id: props.id,
       description: props.description,
       attachments: props.attachments,
+      payerId: props.payerId,
       type: props.type,
       categoryId: props.categoryId,
       createdAt: props.createdAt,
@@ -69,6 +83,9 @@ export default class TransactionEntity {
   get categoryId() {
     return this.props.categoryId;
   }
+  get payerId() {
+    return this.props.payerId;
+  }
   get attachments() {
     return this.props.attachments;
   }
@@ -83,6 +100,9 @@ export default class TransactionEntity {
     return {
       id: this.id,
       description: this.description,
+      categoryId: this.categoryId,
+      payerId: this.payerId,
+      attachments: this.attachments,
       type: this.type,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,

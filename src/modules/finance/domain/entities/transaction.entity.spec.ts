@@ -9,6 +9,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const taxaCondominioCategory = DefaultCategories.TAXA_CONDOMINIO;
       const transactionData = {
+        payerId: 101,
         description: 'Recebimento da taxa de condomínio - Apartamento 101',
         attachments: [
           new Attachment(
@@ -47,6 +48,7 @@ describe('TransactionEntity', () => {
       const multaCategory = DefaultCategories.MULTA;
       const transactionData = {
         description: 'Multa por utilização inadequada do salão de festas',
+        payerId: 302,
         attachments: [
           new Attachment(
             'notificacao-multa.pdf',
@@ -79,6 +81,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const funcionarioCategory = DefaultCategories.PAGAMENTO_FUNCIONARIO;
       const transactionData = {
+        payerId: null,
         description: 'Pagamento salário porteiro - Outubro 2025',
         attachments: [
           new Attachment(
@@ -121,6 +124,7 @@ describe('TransactionEntity', () => {
       const energiaCategory = DefaultCategories.CONTAS_ENERGIA;
       const transactionData = {
         description: 'Conta de energia elétrica - Setembro 2025 - Áreas comuns',
+        payerId: null,
         attachments: [
           new Attachment(
             'conta-energia-setembro.pdf',
@@ -154,6 +158,7 @@ describe('TransactionEntity', () => {
       const manutencaoCategory = DefaultCategories.MANUTENCAO_PREDIAL;
       const transactionData = {
         description: 'Reparo no elevador - Substituição de cabo de aço',
+        payerId: null,
         attachments: [
           new Attachment(
             'orcamento-elevador.pdf',
@@ -190,6 +195,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const taxaCondominioCategory = DefaultCategories.TAXA_CONDOMINIO;
       const transactionData = {
+        payerId: 109,
         description: 'Recebimento da taxa de condomínio - Apartamento 202',
         attachments: [],
       };
@@ -216,6 +222,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const energiaCategory = DefaultCategories.CONTAS_ENERGIA;
       const transactionData = {
+        payerId: null,
         description: 'Conta de energia - Outubro 2025',
         attachments: [],
       };
@@ -240,10 +247,12 @@ describe('TransactionEntity', () => {
       // Arrange
       const taxaCondominioCategory = DefaultCategories.TAXA_CONDOMINIO;
       const transactionData1 = {
+        payerId: 110,
         description: 'Taxa condomínio - Apt 101',
         attachments: [],
       };
       const transactionData2 = {
+        payerId: 111,
         description: 'Taxa condomínio - Apt 102',
         attachments: [],
       };
@@ -270,6 +279,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const existingTransactionData = {
         id: 'existing-transaction-456',
+        payerId: 110,
         description: 'Transação já existente no sistema',
         type: TransactionType.INCOME,
         categoryId: DefaultCategories.TAXA_CONDOMINIO.id,
@@ -304,6 +314,7 @@ describe('TransactionEntity', () => {
       // Arrange
       const multaCategory = DefaultCategories.MULTA;
       const transactionData = {
+        payerId: 101,
         description: 'Multa por atraso na taxa',
         attachments: [],
       };
@@ -319,7 +330,10 @@ describe('TransactionEntity', () => {
       // Assert
       expect(transactionObject).toEqual({
         id: transaction.id,
+        payerId: 101,
         description: 'Multa por atraso na taxa',
+        categoryId: multaCategory.id,
+        attachments: [],
         type: TransactionType.INCOME,
         createdAt: transaction.createdAt,
         updatedAt: transaction.updatedAt,
@@ -338,12 +352,12 @@ describe('TransactionEntity', () => {
 
       // Act
       const incomeTransaction = TransactionEntity.create(
-        { description: 'Receita', attachments: [] },
+        { description: 'Receita', payerId: 101, attachments: [] },
         incomeCategory.id,
         incomeCategory.transactionType,
       );
       const expenseTransaction = TransactionEntity.create(
-        { description: 'Despesa', attachments: [] },
+        { description: 'Despesa', payerId: null, attachments: [] },
         expenseCategory.id,
         expenseCategory.transactionType,
       );

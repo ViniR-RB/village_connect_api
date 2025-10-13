@@ -18,6 +18,7 @@ export class DefaultTransactions {
   static readonly RECEBIMENTO_TAXA_CONDOMINIO = TransactionEntity.create(
     {
       description: 'Recebimento da taxa de condomínio - Apartamento 101',
+      payerId: 101,
       attachments: [
         new Attachment(
           'comprovante-pagamento-apt-101.pdf',
@@ -37,6 +38,7 @@ export class DefaultTransactions {
     {
       description:
         'Multa por atraso no pagamento da taxa de condomínio - Apartamento 205',
+      payerId: 205,
       attachments: [
         new Attachment(
           'notificacao-multa-apt-205.pdf',
@@ -56,6 +58,7 @@ export class DefaultTransactions {
     {
       description:
         'Multa por utilização inadequada do salão de festas - Apartamento 302',
+      payerId: 302,
       attachments: [
         new Attachment(
           'relatorio-ocorrencia.pdf',
@@ -82,6 +85,7 @@ export class DefaultTransactions {
   static readonly PAGAMENTO_PORTEIRO = TransactionEntity.create(
     {
       description: 'Pagamento salário porteiro João Silva - Outubro 2025',
+      payerId: null,
       attachments: [
         new Attachment(
           'holerite-joao-outubro-2025.pdf',
@@ -104,6 +108,7 @@ export class DefaultTransactions {
   static readonly PAGAMENTO_FAXINEIRA = TransactionEntity.create(
     {
       description: 'Pagamento salário faxineira Maria Santos - Outubro 2025',
+      payerId: null,
       attachments: [
         new Attachment(
           'holerite-maria-outubro-2025.pdf',
@@ -127,6 +132,7 @@ export class DefaultTransactions {
     {
       description:
         'Conta de energia elétrica - Setembro 2025 - Áreas comuns (portaria, elevadores, garagem)',
+      payerId: null,
       attachments: [
         new Attachment(
           'conta-energia-setembro-2025.pdf',
@@ -146,6 +152,7 @@ export class DefaultTransactions {
     {
       description:
         'Reparo no elevador - Substituição de cabo de aço e revisão geral',
+      payerId: null,
       attachments: [
         new Attachment(
           'orcamento-elevador-outubro.pdf',
@@ -173,6 +180,7 @@ export class DefaultTransactions {
     {
       description:
         'Reforma da piscina - Troca de azulejos e sistema de filtragem',
+      payerId: null,
       attachments: [
         new Attachment(
           'projeto-reforma-piscina.pdf',
