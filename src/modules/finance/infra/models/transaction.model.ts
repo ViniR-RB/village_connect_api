@@ -46,6 +46,14 @@ export default class TransactionModel extends BaseModelIdUuidCreated {
   payerId: number | null;
 
   @Column({
+    type: 'decimal',
+    precision: 10,
+    scale: 2,
+    nullable: false,
+  })
+  amount: number;
+
+  @Column({
     type: 'jsonb',
     nullable: true,
     default: [],

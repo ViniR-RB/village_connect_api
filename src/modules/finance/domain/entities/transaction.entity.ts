@@ -9,6 +9,7 @@ interface TransactionEntityProps {
   type: TransactionType;
   categoryId: string;
   payerId: number | null;
+  amount: number;
   attachments: Attachment[];
   createdAt: Date;
   updatedAt: Date;
@@ -21,6 +22,7 @@ export default class TransactionEntity {
       type: props.type,
       categoryId: props.categoryId,
       payerId: props.payerId,
+      amount: props.amount,
       attachments: props.attachments,
       createdAt: props.createdAt,
       updatedAt: props.updatedAt,
@@ -42,6 +44,10 @@ export default class TransactionEntity {
       );
     }
 
+    if (props.amount <= 0) {
+      throw new TransactionDomainException('Amount must be greater than zero');
+    }
+
     const payerId =
       categoryTransactionType === TransactionType.INCOME ? props.payerId : null;
 
@@ -52,6 +58,7 @@ export default class TransactionEntity {
       type: categoryTransactionType,
       categoryId: categoryId,
       payerId: payerId,
+      amount: props.amount,
       createdAt: new Date(),
       updatedAt: new Date(),
     });
@@ -63,6 +70,7 @@ export default class TransactionEntity {
       description: props.description,
       attachments: props.attachments,
       payerId: props.payerId,
+      amount: props.amount,
       type: props.type,
       categoryId: props.categoryId,
       createdAt: props.createdAt,
@@ -86,6 +94,9 @@ export default class TransactionEntity {
   get payerId() {
     return this.props.payerId;
   }
+  get amount() {
+    return this.props.amount;
+  }
   get attachments() {
     return this.props.attachments;
   }
@@ -102,6 +113,7 @@ export default class TransactionEntity {
       description: this.description,
       categoryId: this.categoryId,
       payerId: this.payerId,
+      amount: this.amount,
       attachments: this.attachments,
       type: this.type,
       createdAt: this.createdAt,

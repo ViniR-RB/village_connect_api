@@ -79,6 +79,16 @@ export class TransactionDto {
   @IsNumber()
   payerId: number | null;
 
+  @Type(() => Number)
+  @ApiProperty({
+    description: 'Transaction amount (must be greater than 0)',
+    example: 199.5,
+    minimum: 0.01,
+  })
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsNotEmpty()
+  amount: number;
+
   @ApiProperty({
     description: 'File attachments related to the transaction',
     type: [AttachmentDto],

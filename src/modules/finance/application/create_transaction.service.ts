@@ -52,6 +52,7 @@ export default class CreateTransactionService
           description: param.description,
           payerId: param.payerId,
           attachments: attachments,
+          amount: param.amount,
         },
         category.id,
         category.transactionType,

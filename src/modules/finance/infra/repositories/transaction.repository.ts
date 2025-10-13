@@ -8,7 +8,12 @@ import TransactionRepositoryException from '@/modules/finance/exceptions/transac
 import TransactionMapper from '@/modules/finance/infra/mapper/transaction.mapper';
 import TransactionModel from '@/modules/finance/infra/models/transaction.model';
 import { TransactionQueryOptions } from '@/modules/finance/infra/query/query_objects';
-import { EntityNotFoundError, FindOneOptions, Repository } from 'typeorm';
+import {
+  Between,
+  EntityNotFoundError,
+  FindOneOptions,
+  Repository,
+} from 'typeorm';
 
 export default class TransactionRepository implements ITransactionRepository {
   constructor(
@@ -62,6 +67,36 @@ export default class TransactionRepository implements ITransactionRepository {
           new TransactionRepositoryException('Transaction not found', 404),
         );
       }
+      return left(
+        new TransactionRepositoryException(
+          ErrorMessages.UNEXPECTED_ERROR,
+          500,
+          error,
+        ),
+      );
+    }
+  }
+
+  async findByDateRange(
+    startDate: Date,
+    endDate: Date,
+  ): AsyncResult<AppException, TransactionEntity[]> {
+    try {
+      const transactions = await this.transactionModel.find({
+        where: {
+          createdAt: Between(startDate, endDate),
+        },
+        order: {
+          createdAt: 'ASC',
+        },
+      });
+
+      const entities = transactions.map(transaction =>
+        TransactionMapper.toEntity(transaction),
+      );
+
+      return right(entities);
+    } catch (error) {
       return left(
         new TransactionRepositoryException(
           ErrorMessages.UNEXPECTED_ERROR,

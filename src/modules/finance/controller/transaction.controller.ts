@@ -1,14 +1,24 @@
 import AuthGuard from '@/core/guard/auth.guard';
 import BaseFileInterface from '@/core/interface/base_file_interface';
 import ICreateTransactionUseCase from '@/modules/finance/domain/usecase/i_create_transaction_use_case';
+import IGetFinanceSummaryUseCase from '@/modules/finance/domain/usecase/i_get_finance_summary_use_case';
 import { CreateTransactionDto } from '@/modules/finance/dtos/create_transaction.dto';
-import { CREATE_TRANSACTION_SERVICE } from '@/modules/finance/symbols';
+import {
+  FinanceSummaryResponseDto,
+  GetFinanceSummaryDto,
+} from '@/modules/finance/dtos/finance_summary.dto';
+import {
+  CREATE_TRANSACTION_SERVICE,
+  GET_FINANCE_SUMMARY_SERVICE,
+} from '@/modules/finance/symbols';
 import {
   Body,
   Controller,
+  Get,
   HttpException,
   Inject,
   Post,
+  Query,
   UploadedFiles,
   UseGuards,
   UseInterceptors,
@@ -31,6 +41,8 @@ export default class TransactionController {
   constructor(
     @Inject(CREATE_TRANSACTION_SERVICE)
     private readonly createTransactionService: ICreateTransactionUseCase,
+    @Inject(GET_FINANCE_SUMMARY_SERVICE)
+    private readonly getFinanceSummaryService: IGetFinanceSummaryUseCase,
   ) {}
 
   @Post('')
@@ -147,7 +159,47 @@ export default class TransactionController {
       description: createTransactionDto.description,
       categoryId: createTransactionDto.categoryId,
       payerId: createTransactionDto.payerId,
+      amount: createTransactionDto.amount,
       attachments: baseFileAttachments,
+    });
+
+    if (result.isLeft()) {
+      throw new HttpException(result.value.message, result.value.statusCode, {
+        cause: result.value.cause,
+      });
+    }
+
+    return result.value.fromResponse();
+  }
+
+  @Get('/summary')
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    summary: 'Get finance summary',
+    description:
+      'Get financial summary including income, expenses, and balance for a specific period',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Finance summary retrieved successfully',
+    type: FinanceSummaryResponseDto,
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Bad Request - Invalid date parameters',
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Unauthorized - Invalid or missing authentication token',
+  })
+  @ApiResponse({
+    status: 500,
+    description: 'Internal Server Error',
+  })
+  async getFinanceSummary(@Query() query: GetFinanceSummaryDto) {
+    const result = await this.getFinanceSummaryService.execute({
+      initialDate: query.initialDate,
+      finishDate: query.finishDate,
     });
 
     if (result.isLeft()) {

@@ -8,6 +8,7 @@ export default interface ICreateTransactionUseCase
 export interface CreateTransactionParam {
   description: string;
   categoryId: string;
+  amount: number;
   payerId: number | null;
   attachments?: BaseFileInterface[];
 }

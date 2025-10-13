@@ -19,6 +19,7 @@ export class DefaultTransactions {
     {
       description: 'Recebimento da taxa de condomínio - Apartamento 101',
       payerId: 101,
+      amount: 450.0,
       attachments: [
         new Attachment(
           'comprovante-pagamento-apt-101.pdf',
@@ -39,6 +40,7 @@ export class DefaultTransactions {
       description:
         'Multa por atraso no pagamento da taxa de condomínio - Apartamento 205',
       payerId: 205,
+      amount: 150.0,
       attachments: [
         new Attachment(
           'notificacao-multa-apt-205.pdf',
@@ -59,6 +61,7 @@ export class DefaultTransactions {
       description:
         'Multa por utilização inadequada do salão de festas - Apartamento 302',
       payerId: 302,
+      amount: 300.0,
       attachments: [
         new Attachment(
           'relatorio-ocorrencia.pdf',
@@ -86,6 +89,7 @@ export class DefaultTransactions {
     {
       description: 'Pagamento salário porteiro João Silva - Outubro 2025',
       payerId: null,
+      amount: 2500.0,
       attachments: [
         new Attachment(
           'holerite-joao-outubro-2025.pdf',
@@ -109,6 +113,7 @@ export class DefaultTransactions {
     {
       description: 'Pagamento salário faxineira Maria Santos - Outubro 2025',
       payerId: null,
+      amount: 1800.0,
       attachments: [
         new Attachment(
           'holerite-maria-outubro-2025.pdf',
@@ -133,6 +138,7 @@ export class DefaultTransactions {
       description:
         'Conta de energia elétrica - Setembro 2025 - Áreas comuns (portaria, elevadores, garagem)',
       payerId: null,
+      amount: 850.75,
       attachments: [
         new Attachment(
           'conta-energia-setembro-2025.pdf',
@@ -153,6 +159,7 @@ export class DefaultTransactions {
       description:
         'Reparo no elevador - Substituição de cabo de aço e revisão geral',
       payerId: null,
+      amount: 4500.0,
       attachments: [
         new Attachment(
           'orcamento-elevador-outubro.pdf',
@@ -181,6 +188,7 @@ export class DefaultTransactions {
       description:
         'Reforma da piscina - Troca de azulejos e sistema de filtragem',
       payerId: null,
+      amount: 8900.0,
       attachments: [
         new Attachment(
           'projeto-reforma-piscina.pdf',

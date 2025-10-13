@@ -7,6 +7,7 @@ import ICategoryRepository from '@/modules/finance/adapters/i_category.repositor
 import ITransactionRepository from '@/modules/finance/adapters/i_transaction.repository';
 import CreateCategoryService from '@/modules/finance/application/create_category.service';
 import CreateTransactionService from '@/modules/finance/application/create_transaction.service';
+import GetFinanceSummaryService from '@/modules/finance/application/get_finance_summary.service';
 import CategoryController from '@/modules/finance/controller/category.controller';
 import TransactionController from '@/modules/finance/controller/transaction.controller';
 import CategoryModel from '@/modules/finance/infra/models/category.model';
@@ -17,6 +18,7 @@ import {
   CATEGORY_REPOSITORY,
   CREATE_CATEGORY_SERVICE,
   CREATE_TRANSACTION_SERVICE,
+  GET_FINANCE_SUMMARY_SERVICE,
   TRANSACTION_REPOSITORY,
 } from '@/modules/finance/symbols';
 import { Module } from '@nestjs/common';
@@ -67,6 +69,12 @@ import { Repository } from 'typeorm';
           categoryRepository,
           uploadFileService,
         ),
+    },
+    {
+      provide: GET_FINANCE_SUMMARY_SERVICE,
+      inject: [TRANSACTION_REPOSITORY],
+      useFactory: (transactionRepository: ITransactionRepository) =>
+        new GetFinanceSummaryService(transactionRepository),
     },
   ],
 })

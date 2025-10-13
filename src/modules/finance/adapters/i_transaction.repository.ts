@@ -10,4 +10,8 @@ export default interface ITransactionRepository
   findOne(
     query: TransactionQueryOptions,
   ): AsyncResult<AppException, TransactionEntity>;
+  findByDateRange(
+    startDate: Date,
+    endDate: Date,
+  ): AsyncResult<AppException, TransactionEntity[]>;
 }
