@@ -2,6 +2,7 @@ import CoreModule from '@/core/core_module';
 import ConfigurationService from '@/core/services/configuration.service';
 import AnnouncementModule from '@/modules/announcement/announcement.module';
 import AuthModule from '@/modules/auth/auth.module';
+import CondominiumModule from '@/modules/condominium/condominium.module';
 import FileModule from '@/modules/file/file.module';
 import FinanceModule from '@/modules/finance/finance.module';
 import UsersModule from '@/modules/users/users.module';
@@ -33,6 +34,7 @@ import { AppService } from './app.service';
     FileModule,
     AnnouncementModule,
     FinanceModule,
+    CondominiumModule,
   ],
   controllers: [AppController],
   providers: [AppService],
