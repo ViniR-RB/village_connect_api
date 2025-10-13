@@ -3,6 +3,7 @@ import ConfigurationService from '@/core/services/configuration.service';
 import AnnouncementModule from '@/modules/announcement/announcement.module';
 import AuthModule from '@/modules/auth/auth.module';
 import FileModule from '@/modules/file/file.module';
+import FinanceModule from '@/modules/finance/finance.module';
 import UsersModule from '@/modules/users/users.module';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -31,6 +32,7 @@ import { AppService } from './app.service';
     AuthModule,
     FileModule,
     AnnouncementModule,
+    FinanceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
